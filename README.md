@@ -1,5 +1,6 @@
 # What is React?
-- React is a JavaScript frontend library for building user interfaces, especially for web applications. It is fast, interactive, and supports reusable UI components.
+- React is a JavaScript frontend library for building user interfaces, especially for web applications.
+- It is fast, interactive, and supports reusable UI components.
 - It was created by **Jordan Walke** at Facebook and officially released in May 2013.
 
 ### Key features:
@@ -16,6 +17,7 @@ A hook is a special function that lets a functional component use React features
 ## Rules of Hooks
 
 ### 1. Only call hooks at the top level
+
 Do not call hooks inside:
 - Loops (`for`, `while`)
 - Conditions (`if`, ternary)
@@ -23,6 +25,7 @@ Do not call hooks inside:
 - `try/catch/finally`
 
 ### 2. Only call hooks from React functions
+
 Hooks can only be called from:
 - Function components
 - Custom hooks (function names start with `use`)
@@ -30,6 +33,7 @@ Hooks can only be called from:
 ## Types of Hook Features
 
 ### `useState`
+
 `useState` lets a functional component store and update data (state). When the state changes, React automatically re-renders the component so the UI stays in sync.
 
 - Basic Syntax:
@@ -58,6 +62,7 @@ function Counter() {
 ```
 
 ### `useEffect`
+
 `useEffect` is used to perform side effects in a component. A side effect is something that happens outside the normal process of calculating and displaying JSX, such as:
 - Fetching data from an API
 - Updating `document.title`
