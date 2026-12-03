@@ -7,3 +7,26 @@
 
 Mongoose helps us connect our node.js application to MongoDB and work with database data using javascript or typescript objects.
 
+### Why do we need Mongoose?
+
+- Imagine your building todo app.
+- Your todo app looks like this:
+```js
+{
+title: "Learn Mongoose",
+done: false
+}
+```
+- You want to save this todo in MongoDB.
+- Without Mongoose, you can use the MongoDB native driver, but you need to handle more of the database interaction yourself.
+- With Mongoose, you can define the structure of your data and use simple methods to create, read, update, and delete records.
+
+```text
+React frontend (User adds aa todo)
+⬇️
+Express + Node.js (Receives API request)
+⬇️
+Mongoose (Schema, Model and Database operations)
+⬇️
+MongoDB Atlas (Store your Todo Documents)
+```
