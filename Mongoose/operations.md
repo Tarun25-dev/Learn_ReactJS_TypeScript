@@ -47,3 +47,12 @@ router.patch("/:id", async(req, res) => {
 });
 ```
 - { new: true } tells Mongoose to return the updated document instead of the old one.
+
+# Delete a Todo - DELETE
+
+```ts
+router.delete("/:id", async (req, res) => {
+  await Todo.findByIdAndDelete(req.params.id);
+  res.json({ message: "Todo Deleted" });;
+});
+```
