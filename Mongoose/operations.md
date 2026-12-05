@@ -56,3 +56,12 @@ router.delete("/:id", async (req, res) => {
   res.json({ message: "Todo Deleted" });;
 });
 ```
+
+|Method|Purpose|
+|------|-------|
+|Todo.create()|Create and save a document|
+|Todo.find()|Get all matching documents|
+|Todo.findById()|Get one document by id|
+|Todo.findByIdAndUpdate|Update a document by id|
+|todo.findByIdAndDelete()|Delete a document by id|
+|Todo.save()|Save changes to a document|
