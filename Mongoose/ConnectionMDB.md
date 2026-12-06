@@ -23,3 +23,5 @@ startServer();
 ```env
 MONGO_URI=connection string 
 ```
+
+Important: `await mongoose.connect()` ensure your database connection is established before the server starts accepting the requests.
