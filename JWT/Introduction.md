@@ -49,6 +49,9 @@ const token = jwt.sign(
 - expiresIn: Token expiration time.
 - HS256: Common default algorithm when using jsonwebtoken with a secret.
 
+- jwt.sign() is a method provieded by jsonwebtoken library. It is used to generate a JWT by creating a digital signature using secret key.
+- `jwt.sign(payload, secretOrPrivateKey, options);` 
+
 **Important:**
 
 The combination of Header + Payload + Secret Key generates the JWT signature, which together forms the complete token like header + payload + signature.
