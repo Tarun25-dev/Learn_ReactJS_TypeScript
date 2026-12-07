@@ -17,3 +17,6 @@ The payload is only encoded, not encrypted. Anyone can read it, so never put pas
 1. Register: POST /api/auth/register > password is hashed and saved in MongoDB.
 2. Login: POST /api/auth/login > server checks password, returns a JWT
 3. Later: GET /api/todos Header: Authorization: Bearer <token> > middleware verifies the token, finds the user, allows the request.
+
+`jsonwebtoken` creates and verifies tokens.
+`bcryptjs` hashes passwords, beacuse passwords must never be stored as plain text.
