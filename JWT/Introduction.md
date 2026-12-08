@@ -61,3 +61,6 @@ If someone modifies the payload but they can't produce the correct signature wit
 After successful login, the JWT should be stored on the client side, so the client can send it with future API requests.
 
 JWT components are readable by anyone who possesses the token. However, attackers cannot modify the token and generate a valid signature without the secret key. The backend verifies the signature before granting access to protected resources.
+
+- HS256: HMAC using SHA-256 (High-based Message Authentication Code with Secure Hash Algorithm 256-bit).
+- RS256: RSA using SHA-256 (Rivest-Shamir-Adleman with Secure Hash Algorithm 256-biy).
