@@ -114,3 +114,32 @@ try{
   }
 }
 ```
+- jwt.verify() checks:
+
+- Whether the signature is valid.
+- Whether the token has expired.
+- Whether the token has been modified.
+
+- next() if the request is valid then continue to next function or else receives 401 response.
+- 
+- The payload contains:
+
+{
+  "userId": "12345",
+  "iat": 1796800000,
+  "exp": 1796886400
+}
+
+
+- userId – Your custom data.
+- iat – Issued At (when token was created).
+- exp – Expiration time.
+
+jwt.JwtPayload is a typescript type provided by the jsonwebtoken and it describes the structure of the data inside a decoded JWT.
+
+jwt.verify() can return different types of values, including a string or an object.
+
+jwt.JwtPayload tells TypeScript to treat the decoded result as a JWT payload object.
+
+Now you can access:
+const userId = decoded.userId;
