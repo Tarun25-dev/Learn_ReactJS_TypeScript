@@ -85,3 +85,9 @@ app.use(cookieParser());
 const token = req.cookie.token;
 ```
 
+# Verify JWT using middleware
+- middleware/authMiddleware.ts
+
+```ts
+
+```
