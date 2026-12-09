@@ -17,6 +17,23 @@ Access granted (if valid user can access protected route)
 
 Install required packages:
 ```bash
-npm install jsonwebtoken cookie-parser;
-npm install -D @types/jsonwebtoken @types/cookie-parser;
+npm install jsonwebtoken cookie-parser
+npm install -D @types/jsonwebtoken @types/cookie-parser
 ```
+- jsonwebtoken: to create and verify jwt tokens.
+- cookie-parser: to read cookies from incoming requests.
+
+- Create a JWT token - utils/token.ts
+```ts
+import jwt from "jsonwebtoken"
+
+export function createToken(userId: string){
+  const token = jwt.sign(
+      { userId },
+      process.env.JWT_SECRET!,
+      { expiresIn: "1d" }
+  };
+  return token;
+}
+```
+
