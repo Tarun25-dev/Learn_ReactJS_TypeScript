@@ -36,4 +36,52 @@ export function createToken(userId: string){
   return token;
 }
 ```
+- jwt.sign(payload, secretKey, options)
+- payload = user information stored in the token.
+- secretKey = Used to sign in the token.
+- expriesIn = Token expiration time.
+
+
+# Store the JWT in cookie:
+- Example login controller
+```ts
+//in successfull condition after
+import createToken from "../utils/token.ts";
+const token = createToken(user._id.toString());
+
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 24 * 60 * 60 * 1000,
+});
+
+```
+- "token" cookie name
+- httpOnly: javaScript can't access this cookie.
+- secure: Cookie is sent over only HTTPS.
+- maxAge: Cookie lifetime in milliseconds.
+
+# Configure Express to read cookies 
+- in index.ts
+```ts
+import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+
+const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173",
+  creadentials: true
+  }
+));
+
+app.use(express.json());
+app.use(cookieParser());
+```
+- app.use(cookieParser()); it allows express to read incoming cookies using `req.cookies`
+```ts
+const token = req.cookie.token;
+```
 
