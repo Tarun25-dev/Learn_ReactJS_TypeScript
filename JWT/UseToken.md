@@ -89,5 +89,28 @@ const token = req.cookie.token;
 - middleware/authMiddleware.ts
 
 ```ts
+try{
+  const token = req.cookie.token;
+  if(!token){
+     res.status(401).json({
+       message: "Login first"
+     });
+  }
+  const decoded = jwt.verify(
+  token,
+  process.env.JWT_SECRET!,
+  { algorithm: ["HS256"] }
+  ) as jwt.JwtPayload;
 
+// Store user ID for next handler
+   res.locals.userId = decoded.userId;
+
+   next();
+
+  } catch (error) {
+    return res.status(401).json({
+      message: "Invalid or expired token"
+    });
+  }
+}
 ```
