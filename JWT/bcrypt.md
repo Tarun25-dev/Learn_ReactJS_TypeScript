@@ -26,3 +26,6 @@ export async function register(req: Request, res: Response){
 ```
 - bcrypt.hash() creates password into hashed password.
 - brcypt.hash(password, 10) here 10 represents the Salt Rounds (Cost Factor).
+- higher value represnt for higher computational work and lower value represent for lower computational work.
+- The right value depends on the servers performance to your application.
+
