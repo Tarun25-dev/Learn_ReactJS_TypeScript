@@ -1,1 +1,1 @@
-![JWT](../Complete Authentication Workflow.png)
+![JWT](./Complete Authentication Workflow.png)
