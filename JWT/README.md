@@ -1,1 +1,1 @@
-![JWT](./Complete_Authentication_Workflow.png)
+![Complete JWT Authentication workflow](./Complete_Authentication_Workflow.png)
